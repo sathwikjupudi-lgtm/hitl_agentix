@@ -1,0 +1,365 @@
+/* /* body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 20px;
+  background: #f4f4f4;
+}
+h1 {
+  text-align: center;
+  color: #0056b3;
+}
+.split-screen {
+  display: flex;
+  gap: 20px;
+  margin-top: 20px;
+}
+.left-panel, .right-panel {
+  flex: 1;
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+textarea {
+  width: 100%;
+  height: 120px;
+  font-size: 16px;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+button {
+  margin-right: 10px;
+  padding: 10px 20px;
+  background: #0056b3;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+pre {
+  background: #eef;
+  padding: 10px;
+  border-radius: 6px;
+  white-space: pre-wrap;
+}
+iframe {
+  width: 100%;
+  height: 500px;
+  margin-top: 30px;
+  border: 1px solid #ccc;
+} */
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    color: #333;
+    font-size: 2.5em;
+}
+
+header p {
+    color: #666;
+    margin-top: 10px;
+}
+
+.input-section {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+    resize: vertical;
+}
+
+.examples {
+    margin: 15px 0;
+}
+
+.examples p {
+    margin-bottom: 8px;
+    color: #666;
+    font-size: 14px;
+}
+
+.example-btn {
+    margin: 5px;
+    padding: 8px 15px;
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.example-btn:hover {
+    background: #e0e0e0;
+}
+
+.generate-btn {
+    width: 100%;
+    padding: 15px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.generate-btn:hover {
+    background: #0056b3;
+}
+
+.loading {
+    display: none;
+    text-align: center;
+    color: #007bff;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.loading.active {
+    display: block;
+}
+
+.error {
+    display: none;
+    background: #ffebee;
+    color: #c62828;
+    padding: 12px;
+    border-radius: 5px;
+    margin-top: 15px;
+}
+
+.error.active {
+    display: block;
+}
+
+.split-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    height: 600px;
+}
+
+.code-section, .preview-section {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.section-header {
+    background: #f8f8f8;
+    padding: 15px;
+    border-bottom: 1px solid #ddd;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.section-header h3 {
+    font-size: 16px;
+    color: #333;
+}
+
+.section-header button {
+    padding: 6px 12px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.section-header button:hover {
+    background: #0056b3;
+}
+
+#codeDisplay {
+    flex: 1;
+    padding: 20px;
+    overflow: auto;
+    background: #2d2d2d;
+    color: #f8f8f8;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+@media (max-width: 768px) {
+    .split-container {
+        grid-template-columns: 1fr;
+        height: auto;
+    }
+    
+    .code-section, .preview-section {
+        height: 400px;
+    }
+}
+/* ========================================================= */
+/* 🔧 HUMAN-IN-THE-LOOP (RECTIFY / IMPROVE CODE) STYLES      */
+/* ========================================================= */
+
+/* --- Rectify Button (visible after code is generated) --- */
+#rectifySection {
+    text-align: center;
+    margin: 25px 0;
+}
+
+.rectify-btn {
+    background-color: #6c63ff; /* Matches your app's blue tone */
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 500;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.rectify-btn:hover {
+    background-color: #5848e5;
+    transform: scale(1.03);
+}
+
+/* --- Popup Modal Background --- */
+.popup {
+    display: none; /* Hidden by default */
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(3px);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+/* --- Popup Content Box --- */
+.popup-content {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    width: 400px;
+    max-width: 90%;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+    animation: popupFade 0.25s ease-in-out;
+}
+
+/* --- Animation --- */
+@keyframes popupFade {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* --- Heading --- */
+.popup-content h3 {
+    margin-top: 0;
+    font-size: 18px;
+    color: #333;
+    text-align: center;
+}
+
+/* --- Text Area --- */
+.popup textarea {
+    width: 100%;
+    height: 120px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    resize: none;
+    font-size: 14px;
+    color: #333;
+    margin-top: 10px;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.popup textarea:focus {
+    border-color: #6c63ff;
+}
+
+/* --- Buttons Section --- */
+.popup-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.popup-buttons button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+/* --- Submit / Cancel Buttons --- */
+#rectifySubmit {
+    background-color: #28a745;
+    color: #fff;
+}
+
+#rectifySubmit:hover {
+    background-color: #218838;
+}
+
+#rectifyCancel {
+    background-color: #dc3545;
+    color: #fff;
+}
+
+#rectifyCancel:hover {
+    background-color: #c82333;
+}
+
+
+ 
